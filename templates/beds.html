@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bed Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="text-center text-primary mb-4">
+        Bed Management System
+    </h1>
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+
+            <input type="text"
+                   name="bed_number"
+                   class="form-control mb-3"
+                   placeholder="Bed Number"
+                   required>
+
+            <input type="text"
+                   name="ward"
+                   class="form-control mb-3"
+                   placeholder="Ward Name"
+                   required>
+
+            <select name="status"
+                    class="form-control mb-3">
+
+                <option>Available</option>
+                <option>Occupied</option>
+
+            </select>
+
+            <button class="btn btn-primary w-100">
+                Add Bed
+            </button>
+
+        </form>
+
+        <hr>
+
+        <table class="table table-bordered mt-4 text-center">
+
+            <tr class="table-dark">
+
+                <th>ID</th>
+                <th>Bed Number</th>
+                <th>Ward</th>
+                <th>Status</th>
+
+            </tr>
+
+            {% for b in beds %}
+
+            <tr>
+
+                <td>{{ b[0] }}</td>
+                <td>{{ b[1] }}</td>
+                <td>{{ b[2] }}</td>
+                <td>{{ b[3] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

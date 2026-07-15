@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4 text-primary">
+        Patient Management System
+    </h1>
+
+    <!-- Flash Message -->
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+
+        {% for message in messages %}
+
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+
+            {{ message }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+        {% endfor %}
+
+    {% endif %}
+    {% endwith %}
+
+    <!-- Search Patient -->
+
+    <form method="GET"
+          action="/patients"
+          class="mb-4">
+
+        <div class="row">
+
+            <div class="col-md-10">
+
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Search Patient By Name">
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button class="btn btn-dark w-100">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <!-- Patient Form -->
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Patient Name
+                </label>
+
+                <input type="text"
+                       name="name"
+                       class="form-control"
+                       placeholder="Enter Patient Name"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Age
+                </label>
+
+                <input type="number"
+                       name="age"
+                       class="form-control"
+                       placeholder="Enter Age"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Disease
+                </label>
+
+                <input type="text"
+                       name="disease"
+                       class="form-control"
+                       placeholder="Enter Disease"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100">
+
+                Add Patient
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <hr>
+
+    <!-- Patient Records -->
+
+    <h2 class="mt-4 text-center">
+        Patient Records
+    </h2>
+
+    <table class="table table-bordered table-hover table-striped mt-3 text-center">
+
+        <tr class="table-dark">
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Disease</th>
+            <th>Action</th>
+
+        </tr>
+
+        {% for patient in patients %}
+
+        <tr>
+
+            <td>{{ patient[0] }}</td>
+            <td>{{ patient[1] }}</td>
+            <td>{{ patient[2] }}</td>
+            <td>{{ patient[3] }}</td>
+
+            <td>
+
+                <a href="/delete/{{ patient[0] }}"
+                   class="btn btn-danger btn-sm">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
